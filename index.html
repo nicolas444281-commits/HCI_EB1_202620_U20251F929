@@ -1,0 +1,86 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo - Cliente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="screen-switcher" aria-label="Navegación de vistas">
+    <a href="index.html" class="active">Pantalla 1</a>
+    <a href="pantalla2.html">Pantalla 2</a>
+    <a href="pantalla3.html">Pantalla 3</a>
+  </nav>
+
+  <main class="mobile-frame">
+    <header class="top-bar">
+      <span class="brand">mercado vivo</span>
+      <input type="search" class="search-input" placeholder="Buscar..." aria-label="Buscar producto">
+      <button type="button" class="menu-dots" aria-label="Opciones">&#8942;</button>
+    </header>
+
+    <section class="store-bar">
+      <h1 class="store-name">Tienda Marta</h1>
+      <p class="store-restrictions">restrucciones: no tiene</p>
+    </section>
+
+    <div class="catalog-container">
+      <aside class="categories-col">
+        <h2 class="col-title">categorias:</h2>
+        <ul class="category-list">
+          <li><a href="#">frutas</a></li>
+          <li><a href="#">verduras</a></li>
+          <li><a href="#">snacks</a></li>
+          <li class="selected"><a href="#">bebidas</a></li>
+          <li><a href="#">condimmentos</a></li>
+          <li><a href="#">varios</a></li>
+        </ul>
+      </aside>
+
+      <section class="products-col">
+        <ul class="product-list">
+          <li class="product-item">
+            <span class="prod-name">coca cola</span>
+            <span class="prod-price">3,50</span>
+            <div class="qty-control">
+              <span class="qty-val">0</span>
+              <button type="button" class="qty-btn">+</button>
+              <button type="button" class="qty-btn">-</button>
+            </div>
+          </li>
+          <li class="product-item">
+            <span class="prod-name">inka cola</span>
+            <span class="prod-price">3,50</span>
+            <div class="qty-control">
+              <span class="qty-val">1</span>
+              <button type="button" class="qty-btn">+</button>
+              <button type="button" class="qty-btn">-</button>
+            </div>
+          </li>
+          <li class="product-item">
+            <span class="prod-name">agua</span>
+            <span class="prod-price">1,50</span>
+            <div class="qty-control">
+              <span class="qty-val">0</span>
+              <button type="button" class="qty-btn">+</button>
+              <button type="button" class="qty-btn">-</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="bottom-panel">
+      <div class="total-bar">
+        <span>total:</span>
+        <span>3,50</span>
+      </div>
+      <button type="button" class="btn-primary">realizar pedido</button>
+    </footer>
+  </main>
+
+</body>
+</html>

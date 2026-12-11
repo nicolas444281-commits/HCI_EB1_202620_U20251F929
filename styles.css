@@ -1,0 +1,321 @@
+/* styles.css */
+:root {
+  /* Regla 60-30-10 */
+  --color-60-white: #ffffff;
+  --color-60-surface: #f4f6f5;
+  --color-30-green: #14532d;
+  --color-30-green-light: #1e6b3d;
+  --color-10-red: #dc2626;
+  --color-10-red-hover: #b91c1c;
+  --text-dark: #1f2937;
+  --border-subtle: #d1d5db;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #e5e7eb;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* Selector externo entre pantallas */
+.screen-switcher {
+  display: flex;
+  gap: 8px;
+  background-color: var(--color-60-white);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.screen-switcher a {
+  text-decoration: none;
+  color: var(--color-30-green);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.screen-switcher a.active,
+.screen-switcher a:hover {
+  background-color: var(--color-30-green);
+  color: var(--color-60-white);
+}
+
+/* Contenedor Mobile (60% Blanco) */
+.mobile-frame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 760px;
+  background-color: var(--color-60-white);
+  border-radius: 28px;
+  border: 6px solid #111827;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Barra superior (30% Verde Oscuro) */
+.top-bar {
+  background-color: var(--color-30-green);
+  color: var(--color-60-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 12px;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background-color: var(--color-60-white);
+  color: var(--text-dark);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--color-10-red);
+}
+
+.menu-dots {
+  background: transparent;
+  border: none;
+  color: var(--color-60-white);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Barra de información de tienda */
+.store-bar {
+  background-color: var(--color-60-surface);
+  border-bottom: 2px solid var(--color-30-green);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.store-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-30-green);
+}
+
+.store-restrictions {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+/* Contenedor principal de 2 columnas */
+.catalog-container {
+  display: flex;
+  flex: 1;
+  background-color: var(--color-60-white);
+}
+
+/* Columna Izquierda: Categorías (30% Verde Oscuro en opciones) */
+.categories-col {
+  width: 36%;
+  border-right: 1px solid var(--border-subtle);
+  padding: 12px 8px;
+  background-color: var(--color-60-white);
+}
+
+.col-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-30-green);
+  margin-bottom: 10px;
+  padding-left: 6px;
+}
+
+.category-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.category-list li a {
+  display: block;
+  text-decoration: none;
+  color: var(--color-30-green);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.category-list li a:hover {
+  background-color: var(--color-60-surface);
+}
+
+.category-list li.selected a {
+  background-color: var(--color-30-green);
+  color: var(--color-60-white);
+}
+
+/* Columna Derecha: Productos */
+.products-col {
+  width: 64%;
+  padding: 12px 10px;
+}
+
+.product-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--color-60-white);
+  font-size: 0.82rem;
+}
+
+.prod-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.prod-price {
+  font-weight: 700;
+  color: var(--color-30-green);
+  margin-right: 4px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.qty-val {
+  font-weight: 700;
+  min-width: 14px;
+  text-align: center;
+}
+
+.qty-btn {
+  background-color: var(--color-30-green);
+  color: var(--color-60-white);
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background-color: var(--color-30-green-light);
+}
+
+/* Panel Inferior */
+.bottom-panel {
+  padding: 12px 14px 18px;
+  background-color: var(--color-60-surface);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: var(--color-60-white);
+  border: 1px solid var(--color-30-green);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-30-green);
+}
+
+/* Botones principales (10% Rojo) */
+.btn-primary {
+  width: 100%;
+  background-color: var(--color-10-red);
+  color: var(--color-60-white);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-10-red-hover);
+}
+
+.btn-small {
+  width: fit-content;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-actions .btn-primary {
+  font-size: 0.85rem;
+  padding: 12px 8px;
+}
+
+/* Estado asistencia de voz (Pantalla 3) */
+.voice-status {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-30-green);
+  background-color: var(--color-60-white);
+  border: 1px dashed var(--color-30-green);
+  padding: 8px;
+  border-radius: 6px;
+}
